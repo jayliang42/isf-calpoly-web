@@ -18,5 +18,10 @@
   border: 1px solid $line-color;
   border-radius: $radius;
 
-  iframe { display: block; resize: none !important; }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: 0;
+  }
 }

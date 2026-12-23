@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ReactEmbeddedGoogleCalendar } from "react-embedded-google-calendar";
 import { INTEREST_FORM_URL } from "../links";
 
 const calendarUrl = (mode) =>
@@ -25,7 +24,7 @@ const Calendar = () => {
           </div>
         </div>
         <div className="calendar-frame">
-          <ReactEmbeddedGoogleCalendar publicUrl={calendarUrl(mode)} height="600px" />
+          <iframe src={calendarUrl(mode)} title="ISF events calendar" />
         </div>
       </div>
     </section>
