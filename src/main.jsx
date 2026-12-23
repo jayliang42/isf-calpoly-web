@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 // Library styles load first so that index.scss can override them.
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'mouse-follower/dist/mouse-follower.min.css';
@@ -15,9 +15,4 @@ if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference
   new MouseFollower();
 }
 
-ReactDOM.render(
-  <React.Fragment>
-    <App />
-  </React.Fragment>,
-  document.getElementById('root')
-);
+createRoot(document.getElementById('root')).render(<App />);
