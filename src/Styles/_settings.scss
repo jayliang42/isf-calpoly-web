@@ -1,14 +1,18 @@
-/* Design tokens and shared utilities */
-$primary-color: #c55050;
-$secondary-color: #e18351;
+/* Design tokens. The accent colors come from the ISF logo. */
+$primary-color: #b8432f;
+$primary-dark: #963423;
+$secondary-color: #f0914f;
 
-$black-color: #383535;
-$white-color: #eeeded;
+$green-color: #1e7048;
+$blue-color: #1467a8;
 
-.primary-color { color: $primary-color; }
-.secondary-color { color: $secondary-color; }
-.white-color { color: $white-color; }
-.black-color { color: $black-color; }
-.primary-bg-color { background-color: $primary-color; }
-.secondary-bg-color { background-color: $secondary-color; }
+$black-color: #2b2624;
+$muted-color: #5f5752;
+$white-color: #ffffff;
+$tint-color: #f5f3f1;
+$line-color: #dfdad6;
 
+$header-height: 72px;
+$page-width: 1320px;
+$page-gutter: clamp(1rem, 4vw, 2.5rem);
+$radius: 10px;

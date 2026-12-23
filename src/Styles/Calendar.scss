@@ -1,16 +1,22 @@
 @use './settings' as *;
 
 #calendar {
-    padding-top: 6rem;
-    padding-bottom: 2rem;
-    text-align: center;
-    
-    img {
-        object-fit: cover;
-        width: 90%;
-        height: 100%;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-        align-content: center;
-    }
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.calendar-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 4rem;
+  margin-bottom: 2.5rem;
+
+  @media (max-width: 767px) { grid-template-columns: 1fr; }
+}
+
+.calendar-frame {
+  overflow: hidden;
+  border: 1px solid $line-color;
+  border-radius: $radius;
+
+  iframe { display: block; resize: none !important; }
 }

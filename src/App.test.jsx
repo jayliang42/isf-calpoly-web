@@ -3,13 +3,9 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import App from './App';
 
-// Make animation and scroll libs inert for tests
+// Make the animation lib inert for tests
 vi.mock('react-awesome-reveal', () => ({
   Fade: ({ children }) => <>{children}</>,
-}));
-
-vi.mock('react-scroll', () => ({
-  Link: ({ children }) => <span>{children}</span>,
 }));
 
 describe('App', () => {
