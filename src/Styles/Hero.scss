@@ -1,140 +1,53 @@
 @use './settings' as *;
 
 #hero {
-    min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  // Line the text up with the centered container while the photo runs to the screen edge.
+  padding-left: calc(max(0px, (100% - #{$page-width}) / 2) + #{$page-gutter});
 
-    .col-content {
-        color: $black-color;
-        background-color: $white-color;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        
-        padding: 60px;
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 1.2rem + 3.4vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+}
 
-        @media screen and (max-width: 991px) {
-            padding: 20px;
-        }
+.hero-content { padding-block: 2.5rem; }
 
-        .header {
-            top: 60px;
-            left: 60px;
-            right: calc(50% + 60px);
-            position: absolute;
-            z-index: 2;
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - #{$header-height});
+  min-height: 460px;
+  object-fit: cover;
+  object-position: 50% 80%;
+}
 
-            .header-content {
-                justify-content: space-between;
-                display: flex;
-            }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
 
-            .navbar-item {
-                margin-right: 30px;
-                cursor: pointer;
+@media (max-width: 991px) {
+  #hero {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+    padding: 0;
+  }
 
-                a {
-                    color: $black-color;
-                    transition: all 0.1s ease-in-out;
-                }
+  .hero-content {
+    width: 100%;
+    padding: 2rem $page-gutter 3.5rem;
+  }
 
-                a:hover {
-                    font-weight: bold;
-                    transition: all 0.1s ease-in-out;
-                }
-            }
-        }
-    }
-
-    img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-    }
-
-    .mobile {
-        min-height: 100vh;
-        justify-content: center;
-        color: $white-color;
-        background-color: $secondary-color;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        .header {
-            top: 60px;
-            right: 30px;
-            left: 30px;
-            position: absolute;
-            z-index: 5;
-
-            .header-content {
-                justify-content: space-between;
-                display: flex;
-                z-index: 5;
-            }
-        }
-
-        img {
-            position: absolute;
-        }
-        
-        .content {
-            display: flex;
-            min-height: 100vh;
-            position: relative;
-            align-items: center;
-            background: #1d1d1db3;
-        }
-
-        .margin-adder { margin: 10px; }
-
-        .sidebar {
-
-            .sidebar-backdrop {
-                position: fixed;
-                top: 0;
-                right: 0;
-                left: 0;
-                bottom: 0;
-                z-index: 3;
-                pointer-events: none;
-                background: rgb(238, 237, 238);
-            }
-
-            .sidebar-content {
-                display: flex;
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 4;
-                height: 100vh;
-                overflow: auto;
-                flex-direction: column;
-                justify-content: center;
-                color: $black-color;
-
-                .menu-container {
-                    width: 100%;
-                    padding: 0 30px 0 45px;
-                }
-
-                .menu-title {
-                    padding: 0 0 30px 0;
-                    color: rgba(0, 0, 0, .3);
-                    font-size: 16px;
-                }
-
-                .menu-item {
-                    padding: 4px 0;
-                    font-size: 42px;
-                }
-
-                a, a:hover {
-                    color: $black-color;
-                }
-            }
-        }
-    }
+  // Show the whole group photo on small screens.
+  .hero-photo { height: auto; min-height: 0; }
 }

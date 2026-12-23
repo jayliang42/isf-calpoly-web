@@ -1,73 +1,62 @@
-@use "./Styles/settings" as *;
-@use './Styles/Hero.scss' as *;
-@use './Styles/About.scss' as *;
-@use './Styles/Events.scss' as *;
-@use './Styles/Button.scss' as *;
-@use './Styles/Footer.scss' as *;
-@use './Styles/Calendar.scss' as *;
+@use './Styles/settings' as *;
+@use './Styles/Header.scss';
+@use './Styles/Hero.scss';
+@use './Styles/About.scss';
+@use './Styles/Events.scss';
+@use './Styles/Button.scss';
+@use './Styles/Footer.scss';
+@use './Styles/Calendar.scss';
 
-/* Prebuilt CSS imports (must come after all @use) */
-@import "bootstrap/dist/css/bootstrap.min.css";
-@import "mouse-follower/dist/mouse-follower.min.css";
-@import "./Fonts/catamaran/styles.css";
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $header-height;
 
-/* Colors moved to Styles/_settings.scss and brought in via @use */
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
 
-/* Main styles and typography */
 body {
-  margin: 0px;
-  padding: 0px;
+  margin: 0;
   color: $black-color;
   background-color: $white-color;
-  font-family: 'Catamaran', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Catamaran', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.mf-cursor { 
-  color: $primary-color; 
-
-  @media screen and (max-width: 769px) {
-    display: none;
-  }
+// One fluid page width instead of Bootstrap's stepped widths, so the hero can line up with it.
+.container {
+  max-width: $page-width;
+  padding-inline: $page-gutter;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: bold !important;
+.mf-cursor { color: $primary-color; }
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-h1 { font-size: 4rem; }
+h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); margin: 0; }
+h3 { font-size: 1.375rem; margin: 0 0 0.4rem; }
 
-span,
-p {
-  font-weight: normal;
+p { max-width: 65ch; }
+
+a { color: $primary-color; }
+a:hover { color: $primary-dark; }
+
+:focus-visible {
+  outline: 3px solid $blue-color;
+  outline-offset: 3px;
 }
 
-a,
-a:link,
-a:hover,
-a:visited,
-a:active {
-  color: $primary-color;
-  text-decoration: none;
-}
+#privacy {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  min-height: 60vh;
 
-a:hover {
-  color: $secondary-color;
-  transition: all 0.3s ease-in-out;
-}
-
-@media screen and (max-width: 991px) {
-    .desktop { display: none !important; }
-    .mobile { display: block !important; }    
-}
-
-@media screen and (min-width: 992px) {
-    .desktop { display: block !important; }
-    .mobile { display: none !important; }
+  h1 { margin-bottom: 1.5rem; }
 }
